@@ -2,6 +2,7 @@
 // https://tailwindcss.com/docs/font-family
 import type { Metadata } from "next";
 import { Inter, Source_Serif_4, JetBrains_Mono } from "next/font/google";
+import Navbar from "@/components/navbar";
 import "./globals.css";
 
 const fontSans = Inter({
@@ -32,9 +33,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${fontSans.variable} ${fontSerif.variable} ${fontMono.variable} antialiased`}
+        className={`${fontSans.variable} ${fontSerif.variable} ${fontMono.variable} flex h-svh flex-col overflow-hidden antialiased`}
       >
-        {children}
+        <Navbar />
+        <main className="flex flex-1 flex-col overflow-hidden">
+          {children}
+        </main>
       </body>
     </html>
   );
